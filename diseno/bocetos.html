@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InventaPyme · Diseño de interfaz (bocetos)</title>
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f1f1ee;color:#222;padding:28px}
+h1{margin:0 0 4px;font-size:22px}.sub{color:#666;margin:0 0 24px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:26px}
+.fig h2{font-size:14px;margin:0 0 8px}.fig p{font-size:12px;color:#666;margin:8px 0 0}
+.screen{background:#fff;border:2px solid #333;border-radius:8px;height:290px;display:flex;overflow:hidden;font-size:10px}
+.side{width:92px;background:#e6e6e2;border-right:2px solid #333;padding:8px 6px;display:flex;flex-direction:column;gap:5px}
+.side b{font-size:11px;margin-bottom:4px}.side i{display:block;height:9px;background:#c9c9c4;border-radius:2px}.side i.on{background:#555}
+.main{flex:1;display:flex;flex-direction:column}
+.top{height:28px;border-bottom:2px solid #333;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-weight:700}
+.top span{font-weight:400;border:1px solid #333;padding:1px 6px;border-radius:3px}
+.body{padding:8px;display:flex;flex-direction:column;gap:7px;flex:1}
+.row{display:flex;gap:6px}.box{border:1.5px solid #555;border-radius:4px;padding:5px;flex:1}
+.body>.box{flex:none}
+.kpi{height:34px;display:flex;flex-direction:column;justify-content:space-between}.kpi strong{font-size:13px}
+.in{border:1.5px solid #888;border-radius:3px;height:16px;flex:1;display:flex;align-items:center;padding:0 4px;color:#888}
+.btn{border:1.5px solid #333;border-radius:3px;padding:2px 7px;background:#ddd;white-space:nowrap;display:flex;align-items:center}
+.btn.p{background:#444;color:#fff}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:2px 4px;text-align:left;height:12px}th{background:#eee}
+.warn{border-left:4px solid #888}
+.login{flex:1;display:grid;place-items:center;background:#e6e6e2}
+.card{background:#fff;border:2px solid #333;border-radius:6px;width:210px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.modal{position:relative}.modal:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}
+.dlg{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid #333;border-radius:6px;padding:10px;width:210px;display:flex;flex-direction:column;gap:6px}
+.note{font-size:12px;background:#fff;border:1px dashed #999;padding:10px;border-radius:6px;margin-bottom:22px}
+@media print{body{padding:0}.grid{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<h1>InventaPyme · Diseño de interfaz (bocetos de baja fidelidad)</h1>
+<p class="sub">Proyecto Final ITLA 3-2026 · Diseño previo al prototipo funcional. Estructura común: menú lateral, barra superior con usuario activo y área de trabajo.</p>
+<div class="note"><b>Convenciones:</b> rectángulo gris oscuro = botón principal · rectángulo con texto gris = campo de entrada · tabla = listado de registros · borde grueso a la izquierda = alerta. Las opciones marcadas con (A) solo las ve el Administrador.</div>
+<div class="grid">
+
+<div class="fig"><h2>1. Inicio de sesión</h2><div class="screen"><div class="login"><div class="card">
+<b style="font-size:13px">▣ InventaPyme</b><div>Correo electrónico</div><div class="in">usuario@empresa.do</div><div>Contraseña</div><div class="in">••••••••</div>
+<div class="btn p" style="justify-content:center">Iniciar sesión</div><div style="color:#888">Credenciales de prueba: Administrador / Empleado</div></div></div></div>
+<p>Valida correo y contraseña; según el rol abre el menú correspondiente.</p></div>
+
+<div class="fig"><h2>2. Panel principal</h2><div class="screen"><div class="side"><b>InventaPyme</b><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="main">
+<div class="top">Panel principal <span>Usuario · Rol · Salir</span></div><div class="body">
+<div class="row"><div class="box kpi">Productos<strong>10</strong></div><div class="box kpi">Unidades<strong>148</strong></div><div class="box kpi warn">Stock bajo<strong>6</strong></div><div class="box kpi">Mov. hoy<strong>1</strong></div></div>
+<div class="row"><div class="btn">+ Entrada</div><div class="btn">− Salida</div><div class="btn">Existencias</div><div class="btn">Alertas</div></div>
+<table><tr><th>N.º</th><th>Fecha</th><th>Tipo</th><th>Motivo</th><th>Unid.</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table></div></div></div>
+<p>Indicadores, accesos rápidos y movimientos recientes.</p></div>
+
+<div class="fig"><h2>3. Gestión de productos</h2><div class="screen"><div class="side"><b>InventaPyme</b><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="main">
+<div class="top">Productos <span>Usuario · Rol · Salir</span></div><div class="body">
+<div class="row"><div class="in">Buscar por código o nombre…</div><div class="in" style="flex:.5">Categoría ▾</div><div class="btn p">+ Nuevo (A)</div></div>
+<table><tr><th>Código</th><th>Nombre</th><th>Categoría</th><th>P. compra</th><th>P. venta</th><th>Stock</th><th>Mín.</th><th></th></tr>
+<tr><td>GRA-001</td><td>Arroz 5 lb</td><td></td><td></td><td></td><td></td><td></td><td>Editar</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Editar</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Editar</td></tr></table></div></div></div>
+<p>El stock solo cambia con entradas y salidas; aquí no se edita.</p></div>
+
+<div class="fig"><h2>4. Formulario de producto</h2><div class="screen modal"><div class="side"><b>InventaPyme</b><i></i><i class="on"></i><i></i><i></i></div><div class="main"><div class="top">Productos</div></div>
+<div class="dlg"><b>Registrar producto</b><div class="row"><div class="in">Código *</div><div class="in">Nombre *</div></div><div class="row"><div class="in">Categoría ▾</div><div class="in">Proveedor (opc.) ▾</div></div>
+<div class="row"><div class="in">Precio compra</div><div class="in">Precio venta</div></div><div class="row"><div class="in">Stock mínimo</div><div class="in" style="background:#eee">Stock actual (bloq.)</div></div>
+<div class="row" style="justify-content:flex-end"><div class="btn">Cancelar</div><div class="btn p">Guardar</div></div></div></div>
+<p>Valida código único, precios no negativos y campos obligatorios.</p></div>
+
+<div class="fig"><h2>5. Categorías y 6. Proveedores (A)</h2><div class="screen"><div class="side"><b>InventaPyme</b><i></i><i></i><i class="on"></i><i></i><i></i></div><div class="main">
+<div class="top">Categorías / Proveedores <span>Usuario · Rol · Salir</span></div><div class="body">
+<div class="row"><div class="in">Buscar…</div><div class="btn p">+ Nuevo</div></div>
+<table><tr><th>Nombre</th><th>Descripción / Teléfono</th><th>Estado</th><th></th></tr><tr><td>Lácteos</td><td></td><td>Activo</td><td>Editar · Desactivar</td></tr><tr><td></td><td></td><td>Activo</td><td>Editar · Desactivar</td></tr><tr><td></td><td></td><td>Inactivo</td><td>Editar · Activar</td></tr></table></div></div></div>
+<p>Mismo esquema para ambos catálogos; se desactivan en lugar de borrarse.</p></div>
+
+<div class="fig"><h2>7. Registro de entrada</h2><div class="screen"><div class="side"><b>InventaPyme</b><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div><div class="main">
+<div class="top">Registrar entrada <span>Usuario · Rol · Salir</span></div><div class="body">
+<div class="row"><div class="in">Proveedor ▾</div><div class="in">Motivo ▾</div><div class="in">Observación</div></div>
+<table><tr><th>Producto</th><th>Cantidad</th><th>Costo unit.</th><th>Subtotal</th><th></th></tr><tr><td>Producto ▾</td><td>0</td><td>0.00</td><td></td><td>✕</td></tr><tr><td>Producto ▾</td><td>0</td><td>0.00</td><td></td><td>✕</td></tr></table>
+<div class="row" style="justify-content:space-between"><div class="btn">+ Agregar producto</div><b>Total: RD$ 0.00</b></div><div class="row" style="justify-content:flex-end"><div class="btn p">Confirmar entrada</div></div></div></div></div>
+<p>Varios productos por entrada; al confirmar suma al stock.</p></div>
+
+<div class="fig"><h2>8. Registro de salida</h2><div class="screen"><div class="side"><b>InventaPyme</b><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div><div class="main">
+<div class="top">Registrar salida <span>Usuario · Rol · Salir</span></div><div class="body">
+<div class="row"><div class="in">Motivo: Venta / Daño / Vencido / Pérdida ▾</div><div class="in">Observación</div></div>
+<table><tr><th>Producto</th><th>Disponible</th><th>Cantidad</th><th>Subtotal</th><th></th></tr><tr><td>Producto ▾</td><td>24</td><td>0</td><td></td><td>✕</td></tr><tr><td>Producto ▾</td><td>9</td><td>0</td><td></td><td>✕</td></tr></table>
+<div class="box warn">⚠ Stock insuficiente: disponible 9, solicitado 12</div><div class="row" style="justify-content:flex-end"><div class="btn p">Confirmar salida</div></div></div></div></div>
+<p>Muestra el disponible e impide existencias negativas.</p></div>
+
+<div class="fig"><h2>9. Existencias y alertas de stock bajo</h2><div class="screen"><div class="side"><b>InventaPyme</b><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div><div class="main">
+<div class="top">Existencias / Alertas <span>Usuario · Rol · Salir</span></div><div class="body">
+<div class="row"><div class="in">Buscar código o nombre…</div><div class="in" style="flex:.5">Categoría ▾</div></div>
+<table><tr><th>Código</th><th>Nombre</th><th>Categoría</th><th>Stock</th><th>Mínimo</th><th>Estado</th></tr><tr><td></td><td></td><td></td><td>40</td><td>15</td><td>Normal</td></tr><tr><td></td><td></td><td></td><td>6</td><td>10</td><td>Stock bajo</td></tr></table>
+<div class="box warn">⚠ Aceite de soya 1 L — 9 / mín. 12 · Reponer</div><div class="box warn">⚠ Leche entera 1 L — 17 / mín. 24 · Reponer</div></div></div></div>
+<p>Alerta cuando stock actual ≤ stock mínimo; se actualiza tras cada movimiento.</p></div>
+
+<div class="fig"><h2>10. Reportes (A)</h2><div class="screen"><div class="side"><b>InventaPyme</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div><div class="main">
+<div class="top">Reportes <span>Usuario · Rol · Salir</span></div><div class="body">
+<div class="row"><div class="btn p">Existencias</div><div class="btn">Entradas</div><div class="btn">Salidas</div><div class="btn">Historial</div></div>
+<div class="row"><div class="in">Desde dd/mm/aaaa</div><div class="in">Hasta dd/mm/aaaa</div><div class="btn">Excel</div><div class="btn">PDF</div></div>
+<table><tr><th>Fecha</th><th>Tipo</th><th>Producto</th><th>Cant.</th><th>Usuario</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table></div></div></div>
+<p>Consulta por período con exportación.</p></div>
+
+<div class="fig"><h2>11. Gestión de usuarios (A)</h2><div class="screen"><div class="side"><b>InventaPyme</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div><div class="main">
+<div class="top">Usuarios <span>Usuario · Rol · Salir</span></div><div class="body">
+<div class="row" style="justify-content:flex-end"><div class="btn p">+ Nuevo usuario</div></div>
+<table><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr><tr><td></td><td></td><td>Administrador</td><td>Activo</td><td>Editar</td></tr><tr><td></td><td></td><td>Empleado</td><td>Activo</td><td>Editar · Desactivar</td></tr></table></div></div></div>
+<p>Solo el administrador crea usuarios y asigna roles.</p></div>
+
+</div></body></html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InventaPyme · Prototipo de gestión de inventarios</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Pantalla 1: Inicio de sesión -->
+<section id="login" class="login hidden">
+  <div class="login-card">
+    <div class="brand-lg"><span class="logo">IP</span><div><h1>InventaPyme</h1><p>Sistema de gestión de inventarios</p></div></div>
+    <form id="loginForm" novalidate>
+      <label>Correo electrónico<input type="email" id="lEmail" autocomplete="username" required></label>
+      <label>Contraseña<input type="password" id="lPass" autocomplete="current-password" required></label>
+      <p class="err" id="lErr"></p>
+      <button class="btn primary full" type="submit">Iniciar sesión</button>
+    </form>
+    <div class="demo-creds">
+      <strong>Credenciales de prueba (datos de demostración)</strong>
+      <button class="cred" data-e="admin@inventapyme.do" data-p="Admin123">Administrador · admin@inventapyme.do · Admin123</button>
+      <button class="cred" data-e="empleado@inventapyme.do" data-p="Empleado123">Empleado · empleado@inventapyme.do · Empleado123</button>
+    </div>
+    <p class="proto-note">Prototipo académico — Proyecto Final ITLA, período 3-2026. Los datos se guardan en el navegador (localStorage); todavía no usa SQL Server.</p>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand"><span class="logo">IP</span><span>InventaPyme</span></div>
+    <nav id="nav"></nav>
+    <div class="side-foot">Prototipo · datos simulados</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn" aria-label="Abrir menú">☰</button>
+      <h2 id="pageTitle">Panel principal</h2>
+      <div class="user-box">
+        <div class="user-info"><strong id="uName"></strong><span id="uRole" class="role"></span></div>
+        <button id="logoutBtn" class="btn ghost sm">Cerrar sesión</button>
+      </div>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+  <div id="backdrop" class="backdrop hidden"></div>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box"><h3 id="mTitle"></h3><div id="mBody"></div><div class="modal-actions" id="mActions"></div></div>
+</div>
+<div id="toasts" class="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>
