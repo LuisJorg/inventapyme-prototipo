@@ -8,6 +8,9 @@ de Santo Domingo Este, República Dominicana, período académico 3-2026*.
 > Proveedores, Productos, Movimientos, Detalle_Movimiento). Todos los datos iniciales son de
 > demostración y no pertenecen a ninguna empresa real.
 
+**Demo pública:** https://luisjorg.github.io/inventapyme-prototipo/ ·
+**Bocetos de interfaz:** https://luisjorg.github.io/inventapyme-prototipo/diseno/bocetos.html
+
 ## Cómo iniciarlo
 
 Opción 1: abrir `index.html` con doble clic (Chrome, Edge, Safari o Firefox).
