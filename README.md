@@ -37,13 +37,6 @@ Restaurar los datos iniciales: en la consola del navegador ejecutar `restaurarDe
 - `index.html`: estructura (inicio de sesión y contenedor de la aplicación).
 - `styles.css`: diseño visual adaptable (escritorio, tableta y móvil).
 - `app.js`: lógica, datos de demostración, permisos por rol y transacciones.
-
-## Publicar gratis
-
-Es un sitio estático, sin compilación:
-
-- **Netlify Drop**: entrar en https://app.netlify.com/drop y arrastrar la carpeta `InventarioITLA`.
-- **GitHub Pages**: subir la carpeta a un repositorio y activar *Settings → Pages* (rama `main`, carpeta raíz).
-- **Vercel**: `npx vercel` dentro de la carpeta.
+  
 
 Cada visitante tiene sus propios datos (se guardan en su navegador).
